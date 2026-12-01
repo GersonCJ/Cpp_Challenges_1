@@ -83,4 +83,46 @@ namespace InputFunctions {
         return choice;
     };
 
+    int inputRGB()
+    {
+        int choice {};
+
+        while (true)
+        {
+            std::cout << "Enter a number from 0 to 255:\n";
+            std::cin >> choice;
+
+            if (!clearFailedExtraction())
+                break;
+
+            std::cout << "The number you entered is invalid. Please enter a number within the specified renge.\n";
+
+        }
+        return choice;
+    }
+
+    char pickChannel()
+    {
+        char channel {};
+        while (true)
+        {
+            std::cout << "Pick a channel (r/g/b/a):";
+            std::cin >> channel;
+
+            if (clearFailedExtraction())
+                continue;
+
+            switch (channel)
+            {
+                case 'r':
+                case 'g':
+                case 'b':
+                case 'a':
+                    return channel;
+                default:
+                    std::cout << "The character you entered is invalid. Please enter r,g,b, or a.\n";
+            }
+        }
+    }
+
 }

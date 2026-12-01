@@ -11,6 +11,10 @@ namespace InputFunctions {
     int chooseNumber();
 
     std::int64_t input_64();
+
+    std::int32_t inputRGB();
+
+    char pickChannel();
 }
 
 #endif //REVISIONUP10_INPUT_H
